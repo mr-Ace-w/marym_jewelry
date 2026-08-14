@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link type="icon" rel="icon" href="images/logo/M logo.png">
+    <title>MaryM Jewelry — Елегантна біжутерія</title>
+</head>
+<body>
+    
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <a href="#" class="logo-link">
+            <img src="images/logo/M logo.png" alt="Marym Jewelry Лого">
+        </a>
+
+        <!-- Кнопка мобільного меню -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="header-button" id="headerNav">
+            <a href="#container-productH1" class="nav-link">Магазин</a>
+            <button onclick="openblock()" class="nav-link">Про нас</button>
+            <a href="#footer-contact" class="nav-link">Контакти</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="welcome-block">
+        <div class="welcome-text">
+            <span class="welcome-subtitle">Український бренд біжутерії</span>
+            <h1>Вітаємо у MaryM Jewelry</h1>
+            <p>MaryM Jewelry — це невеликий український бренд біжутерії, який поєднує естетику мінімалізму та природної витонченості. Основний акцент робиться на жіночність, легкість і деталі, які підкреслюють індивідуальний стиль. Кожен виріб створюється з увагою до дрібниць, щоб гармонійно доповнювати як повсякденні, так і більш особливі образи. MaryM Jewelry — це про просту красу, яка відчувається.</p>
+            
+            <div class="welcome-button">
+                <a href="#container-productH1" class="GetStartedButton">Розпочати</a>
+                <button class="LearnMoreButton" onclick="openblock()">Дізнатись більше</button>
+            </div>
+        </div>
+        <div class="welcome-image-container">
+            <img src="images/logo/M logo.png" alt="Marym Jewelry Логотип" class="welcome-logo-img">
+        </div>
+    </section>
+
+    <!-- MODAL WINDOW (ABOUT US) -->
+    <div id="learnMore" class="learnMore" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="closeLearmMore">
+            <span onclick="closeblock()" class="closeLearmMoreContent" aria-label="Закрити модальне вікно">&times;</span>
+            <h3 id="modalTitle">Про MaryM Jewelry</h3>
+            <p>MaryM Jewelry — це невеликий український бренд біжутерії, який поєднує естетику мінімалізму та природної витонченості. Основний акцент робиться на жіночність, легкість і деталі, які підкреслюють індивідуальний стиль.</p>
+            <p>У виробах бренду часто використовуються елементи з натуральним камінням, перлинами та декоративними вставками, що додає прикрасам особливого характеру та вигляду «не як у всіх». Усі вироби виготовляються вручну з великою любов'ю.</p>
+            <p>Бренд орієнтується на сучасних дівчат, які хочуть виглядати стильно та вишукано без зайвої помпезності — тут немає перевантаженості, натомість є акуратний дизайн та трендовий вайб. Багато прикрас виглядають універсально: підходять як на кожен день, так і під більш особливий образ.</p>
+            <p>Для замовлення пишіть нам в Instagram: <a href="https://www.instagram.com/marym_jewelry.ua/" target="_blank" rel="noopener noreferrer">@marym_jewelry.ua</a></p>
+        </div>
+    </div>
+
+    <!-- RECOMMENDATIONS SLIDER -->
+    <section class="top-item" id="top-item">
+        <h3>Рекомендації</h3>
+
+        <div class="slider-container">
+            <div class="slider-track" id="sliderTrack">
+                <a href="https://www.instagram.com/p/DQzaid8COTJ/" target="_blank" rel="noopener noreferrer"><img src="images/product/1.png" alt="Рекомендований виріб 1"></a>
+                <a href="https://www.instagram.com/p/DQv7kixCHSG/?img_index=1" target="_blank" rel="noopener noreferrer"><img src="images/product/2.png" alt="Рекомендований виріб 2"></a>
+                <a href="https://www.instagram.com/p/DQjJnFuCLdO/?img_index=1" target="_blank" rel="noopener noreferrer"><img src="images/product/3.png" alt="Рекомендований виріб 3"></a>
+                <a href="https://www.instagram.com/p/DQWz7NPiFbB/" target="_blank" rel="noopener noreferrer"><img src="images/product/4.png" alt="Рекомендований виріб 4"></a>
+                <a href="https://www.instagram.com/p/DQWzlR3COsG/" target="_blank" rel="noopener noreferrer"><img src="images/product/5.png" alt="Рекомендований виріб 5"></a>
+                <a href="https://www.instagram.com/p/DPY0cQUiCXn/" target="_blank" rel="noopener noreferrer"><img src="images/product/6.png" alt="Рекомендований виріб 6"></a>
+                <a href="https://www.instagram.com/p/DPYm8BSCBOh/" target="_blank" rel="noopener noreferrer"><img src="images/product/7.png" alt="Рекомендований виріб 7"></a>
+                <a href="https://www.instagram.com/p/DO3qi-XiNUT/" target="_blank" rel="noopener noreferrer"><img src="images/product/8.png" alt="Рекомендований виріб 8"></a>
+            </div>
+
+            <!-- Стрілки навігації слайдера -->
+            <div class="slider-controls">
+                <button class="slider-btn" id="sliderPrev" aria-label="Попередній слайд">
+                    <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button class="slider-btn" id="sliderNext" aria-label="Наступний слайд">
+                    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Крапки навігації слайдера -->
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- CATALOG GRID -->
+    <section id="container-productH1" class="container-productH1">
+        <h1>Всі наші прикраси</h1>
+
+        <div id="container-product" class="container-product">
+            <div class="product">
+                <img src="images/product/1.png" alt="Прикраса 1" loading="lazy">
+                <a href="https://www.instagram.com/p/DQzaid8COTJ/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/2.png" alt="Прикраса 2" loading="lazy">
+                <a href="https://www.instagram.com/p/DQv7kixCHSG/?img_index=1" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/3.png" alt="Прикраса 3" loading="lazy">
+                <a href="https://www.instagram.com/p/DQjJnFuCLdO/?img_index=1" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/4.png" alt="Прикраса 4" loading="lazy">
+                <a href="https://www.instagram.com/p/DQWz7NPiFbB/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/5.png" alt="Прикраса 5" loading="lazy">
+                <a href="https://www.instagram.com/p/DQWzlR3COsG/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/6.png" alt="Прикраса 6" loading="lazy">
+                <a href="https://www.instagram.com/p/DPY0cQUiCXn/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/7.png" alt="Прикраса 7" loading="lazy">
+                <a href="https://www.instagram.com/p/DPYm8BSCBOh/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/8.png" alt="Прикраса 8" loading="lazy">
+                <a href="https://www.instagram.com/p/DO3qi-XiNUT/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/9.png" alt="Прикраса 9" loading="lazy">
+                <a href="https://www.instagram.com/p/DMQKvu4N4yO/?img_index=1" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/10.png" alt="Прикраса 10" loading="lazy">
+                <a href="https://www.instagram.com/p/DMQKWvuNpnc/?img_index=2" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/11.png" alt="Прикраса 11" loading="lazy">
+                <a href="https://www.instagram.com/p/DMQJAfCtceN/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/12.png" alt="Прикраса 12" loading="lazy">
+                <a href="https://www.instagram.com/p/DMQF2JiN97y/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/13.png" alt="Прикраса 13" loading="lazy">
+                <a href="https://www.instagram.com/p/DJ1qRFqNran/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/14.png" alt="Прикраса 14" loading="lazy">
+                <a href="https://www.instagram.com/p/DEaONN7tm-0/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+
+            <div class="product">
+                <img src="images/product/15.png" alt="Прикраса 15" loading="lazy">
+                <a href="https://www.instagram.com/p/DC6JQOWNfSP/" class="buy-btn" target="_blank" rel="noopener noreferrer">
+                    <span>Замовити</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <hr>
+    <footer>
+        <div class="footer-content">
+            <h3 id="footer-contact">Контакти</h3>
+            <div class="footer-contact">
+                <h5>
+                    <img src="images/logo/instagram.png" alt="Instagram Logo"> 
+                    Instagram: <a href="https://www.instagram.com/marym_jewelry.ua/" target="_blank" rel="noopener noreferrer">@marym_jewelry.ua</a>
+                </h5>
+            </div>
+            <div class="footer-info">
+                <p>&copy; 2026 MaryM Jewelry. Усі права захищені.</p>
+                <p>Designed & Developed by Vynnytsky.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Функції модального вікна
+        function openblock() {
+            const modal = document.getElementById("learnMore");
+            modal.style.display = "flex";
+            setTimeout(() => {
+                modal.classList.add("active");
+            }, 10);
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeblock() {
+            const modal = document.getElementById("learnMore");
+            modal.classList.remove("active");
+            setTimeout(() => {
+                modal.style.display = "none";
+            }, 400);
+            document.body.style.overflow = "";
+        }
+
+        // Закриття кліком по фону
+        document.getElementById("learnMore").addEventListener("click", function(e) {
+            if (e.target === this) {
+                closeblock();
+            }
+        });
+
+        // Закриття клавішею Escape
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape" && document.getElementById("learnMore").classList.contains("active")) {
+                closeblock();
+            }
+        });
+
+        // Sticky Header ефект
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle мобільного меню
+        const menuToggle = document.getElementById('menuToggle');
+        const headerNav = document.getElementById('headerNav');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            headerNav.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                headerNav.classList.remove('active');
+            });
+        });
+
+        // Слайдер «Рекомендації»
+        const track = document.getElementById("sliderTrack");
+        const prevBtn = document.getElementById("sliderPrev");
+        const nextBtn = document.getElementById("sliderNext");
+        const dotsContainer = document.getElementById("sliderDots");
+
+        let currentIndex = 0;
+        const items = Array.from(track.children);
+        const totalItems = items.length;
+
+        function getVisibleCount() {
+            const width = window.innerWidth;
+            if (width > 1024) return 4;
+            if (width > 768) return 2;
+            return 1.25; // Показувати край наступної картки на мобільних для залучення уваги
+        }
+
+        function createDots() {
+            dotsContainer.innerHTML = '';
+            const visibleCount = getVisibleCount();
+            const dotsCount = Math.max(1, totalItems - Math.floor(visibleCount) + 1);
+            
+            for (let i = 0; i < dotsCount; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('slider-dot');
+                if (i === currentIndex) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    goToSlide(i);
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateSlider() {
+            const visibleCount = getVisibleCount();
+            const maxIndex = Math.max(0, totalItems - Math.floor(visibleCount));
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            if (currentIndex < 0) currentIndex = 0;
+
+            const gap = 24; // Гап із CSS
+            const itemWidth = items[0].offsetWidth;
+            const offset = currentIndex * (itemWidth + gap);
+            track.style.transform = `translateX(-${offset}px)`;
+
+            // Оновлення активної крапки
+            const dots = Array.from(dotsContainer.children);
+            dots.forEach((dot, idx) => {
+                if (idx === currentIndex) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+
+            // Налаштування кнопок
+            if (prevBtn && nextBtn) {
+                prevBtn.style.opacity = currentIndex === 0 ? '0.3' : '1';
+                prevBtn.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
+                nextBtn.style.opacity = currentIndex >= maxIndex ? '0.3' : '1';
+                nextBtn.style.pointerEvents = currentIndex >= maxIndex ? 'none' : 'auto';
+            }
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateSlider();
+        }
+
+        function nextSlide() {
+            const visibleCount = getVisibleCount();
+            const maxIndex = Math.max(0, totalItems - Math.floor(visibleCount));
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; // Повернення на початок
+            }
+            updateSlider();
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                const visibleCount = getVisibleCount();
+                const maxIndex = Math.max(0, totalItems - Math.floor(visibleCount));
+                currentIndex = maxIndex; // Перехід в кінець
+            }
+            updateSlider();
+        }
+
+        if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+        if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+
+        window.addEventListener('resize', () => {
+            createDots();
+            updateSlider();
+        });
+
+        // Автопрокрутка слайдера
+        let autoplay = setInterval(nextSlide, 4000);
+
+        const sliderContainer = document.querySelector('.slider-container');
+        if (sliderContainer) {
+            sliderContainer.addEventListener('mouseenter', () => clearInterval(autoplay));
+            sliderContainer.addEventListener('mouseleave', () => autoplay = setInterval(nextSlide, 4000));
+        }
+
+        // Керування жестами (Swipe) на смартфонах
+        let startX = 0;
+        let isDragging = false;
+
+        track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+            clearInterval(autoplay);
+        }, { passive: true });
+
+        track.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const currentX = e.touches[0].clientX;
+            const diffX = startX - currentX;
+            if (Math.abs(diffX) > 60) {
+                if (diffX > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+                isDragging = false;
+            }
+        }, { passive: true });
+
+        track.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        // Ініціалізація
+        createDots();
+        setTimeout(updateSlider, 100);
+    </script>
+</body>
+</html>
