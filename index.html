@@ -29,6 +29,9 @@
         </nav>
     </header>
 
+    <!-- Затемнення для мобільного меню -->
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+
     <!-- HERO SECTION -->
     <section class="welcome-block">
         <div class="welcome-text">
@@ -267,27 +270,40 @@
         // Toggle мобільного меню
         const menuToggle = document.getElementById('menuToggle');
         const headerNav = document.getElementById('headerNav');
+        const menuOverlay = document.getElementById('menuOverlay');
         const navLinks = document.querySelectorAll('.nav-link');
 
         menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
+            const isOpen = menuToggle.classList.toggle('active');
             headerNav.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+
+        // Закриття меню при кліку на затемнення
+        menuOverlay.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            headerNav.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
         });
 
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
                 menuToggle.classList.remove('active');
                 headerNav.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
             });
         });
 
-        // Слайдер «Рекомендації»
+        // Слайдер «Рекомендації» (Native Scroll-Snap)
+        const container = document.querySelector(".slider-container");
         const track = document.getElementById("sliderTrack");
         const prevBtn = document.getElementById("sliderPrev");
         const nextBtn = document.getElementById("sliderNext");
         const dotsContainer = document.getElementById("sliderDots");
 
-        let currentIndex = 0;
         const items = Array.from(track.children);
         const totalItems = items.length;
 
@@ -295,7 +311,7 @@
             const width = window.innerWidth;
             if (width > 1024) return 4;
             if (width > 768) return 2;
-            return 1.25; // Показувати край наступної картки на мобільних для залучення уваги
+            return 1.25;
         }
 
         function createDots() {
@@ -306,66 +322,54 @@
             for (let i = 0; i < dotsCount; i++) {
                 const dot = document.createElement('div');
                 dot.classList.add('slider-dot');
-                if (i === currentIndex) dot.classList.add('active');
+                if (i === 0) dot.classList.add('active');
                 dot.addEventListener('click', () => {
-                    goToSlide(i);
+                    const itemWidth = items[0].offsetWidth + 24; // width + gap
+                    container.scrollTo({ left: i * itemWidth, behavior: 'smooth' });
                 });
                 dotsContainer.appendChild(dot);
             }
         }
 
-        function updateSlider() {
-            const visibleCount = getVisibleCount();
-            const maxIndex = Math.max(0, totalItems - Math.floor(visibleCount));
-            if (currentIndex > maxIndex) currentIndex = maxIndex;
-            if (currentIndex < 0) currentIndex = 0;
-
-            const gap = 24; // Гап із CSS
-            const itemWidth = items[0].offsetWidth;
-            const offset = currentIndex * (itemWidth + gap);
-            track.style.transform = `translateX(-${offset}px)`;
-
-            // Оновлення активної крапки
+        // Оновлення крапок та стрілок при скролі
+        container.addEventListener('scroll', () => {
+            const itemWidth = items[0].offsetWidth + 24;
+            const scrollLeft = container.scrollLeft;
+            const currentIndex = Math.round(scrollLeft / itemWidth);
+            
             const dots = Array.from(dotsContainer.children);
             dots.forEach((dot, idx) => {
                 if (idx === currentIndex) dot.classList.add('active');
                 else dot.classList.remove('active');
             });
 
-            // Налаштування кнопок
+            const maxScroll = container.scrollWidth - container.clientWidth;
             if (prevBtn && nextBtn) {
-                prevBtn.style.opacity = currentIndex === 0 ? '0.3' : '1';
-                prevBtn.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
-                nextBtn.style.opacity = currentIndex >= maxIndex ? '0.3' : '1';
-                nextBtn.style.pointerEvents = currentIndex >= maxIndex ? 'none' : 'auto';
+                prevBtn.style.opacity = scrollLeft <= 5 ? '0.3' : '1';
+                prevBtn.style.pointerEvents = scrollLeft <= 5 ? 'none' : 'auto';
+                nextBtn.style.opacity = scrollLeft >= maxScroll - 5 ? '0.3' : '1';
+                nextBtn.style.pointerEvents = scrollLeft >= maxScroll - 5 ? 'none' : 'auto';
             }
-        }
-
-        function goToSlide(index) {
-            currentIndex = index;
-            updateSlider();
-        }
+        });
 
         function nextSlide() {
-            const visibleCount = getVisibleCount();
-            const maxIndex = Math.max(0, totalItems - Math.floor(visibleCount));
-            if (currentIndex < maxIndex) {
-                currentIndex++;
+            const itemWidth = items[0].offsetWidth + 24;
+            const maxScroll = container.scrollWidth - container.clientWidth;
+            if (container.scrollLeft >= maxScroll - 5) {
+                container.scrollTo({ left: 0, behavior: 'smooth' });
             } else {
-                currentIndex = 0; // Повернення на початок
+                container.scrollBy({ left: itemWidth, behavior: 'smooth' });
             }
-            updateSlider();
         }
 
         function prevSlide() {
-            if (currentIndex > 0) {
-                currentIndex--;
+            const itemWidth = items[0].offsetWidth + 24;
+            if (container.scrollLeft <= 5) {
+                const maxScroll = container.scrollWidth - container.clientWidth;
+                container.scrollTo({ left: maxScroll, behavior: 'smooth' });
             } else {
-                const visibleCount = getVisibleCount();
-                const maxIndex = Math.max(0, totalItems - Math.floor(visibleCount));
-                currentIndex = maxIndex; // Перехід в кінець
+                container.scrollBy({ left: -itemWidth, behavior: 'smooth' });
             }
-            updateSlider();
         }
 
         if (nextBtn) nextBtn.addEventListener('click', nextSlide);
@@ -373,49 +377,17 @@
 
         window.addEventListener('resize', () => {
             createDots();
-            updateSlider();
         });
 
         // Автопрокрутка слайдера
-        let autoplay = setInterval(nextSlide, 4000);
+        let autoplay = setInterval(nextSlide, 4500);
 
-        const sliderContainer = document.querySelector('.slider-container');
-        if (sliderContainer) {
-            sliderContainer.addEventListener('mouseenter', () => clearInterval(autoplay));
-            sliderContainer.addEventListener('mouseleave', () => autoplay = setInterval(nextSlide, 4000));
-        }
-
-        // Керування жестами (Swipe) на смартфонах
-        let startX = 0;
-        let isDragging = false;
-
-        track.addEventListener('touchstart', (e) => {
-            startX = e.touches[0].clientX;
-            isDragging = true;
-            clearInterval(autoplay);
-        }, { passive: true });
-
-        track.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            const currentX = e.touches[0].clientX;
-            const diffX = startX - currentX;
-            if (Math.abs(diffX) > 60) {
-                if (diffX > 0) {
-                    nextSlide();
-                } else {
-                    prevSlide();
-                }
-                isDragging = false;
-            }
-        }, { passive: true });
-
-        track.addEventListener('touchend', () => {
-            isDragging = false;
-        });
+        container.addEventListener('mouseenter', () => clearInterval(autoplay));
+        container.addEventListener('mouseleave', () => autoplay = setInterval(nextSlide, 4500));
+        container.addEventListener('touchstart', () => clearInterval(autoplay), { passive: true });
 
         // Ініціалізація
         createDots();
-        setTimeout(updateSlider, 100);
     </script>
 </body>
 </html>
