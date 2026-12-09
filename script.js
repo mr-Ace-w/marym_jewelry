@@ -1,6 +1,6 @@
 const menuToggle = document.querySelector('#menuToggle');
 const navigation = document.querySelector('#headerNav');
-const mobileLayout = matchMedia('(max-width: 640px)');
+const mobileLayout = matchMedia('(max-width: 768px)');
 const about = document.querySelector('#learnMore');
 
 function setMenu(open, returnFocus = false) {
@@ -83,3 +83,10 @@ slider.addEventListener('scroll', updateSliderControls, { passive: true });
 new ResizeObserver(updateSliderControls).observe(slider);
 updateSliderControls();
 previous.parentElement.hidden = false;
+
+const header = document.querySelector('.header');
+function updateHeader() {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();

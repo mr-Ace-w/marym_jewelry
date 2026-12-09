@@ -12,9 +12,8 @@
     
     <!-- HEADER -->
     <header class="header" id="header">
-        <div class="header-inner">
         <a href="#top" class="logo-link">
-            <img src="images/web/logo.webp" alt="Marym Jewelry Лого">
+            <img src="images/logo/M logo.png" alt="Marym Jewelry Лого">
         </a>
 
         <!-- Кнопка мобільного меню -->
@@ -29,7 +28,6 @@
             <button type="button" data-open-about class="nav-link">Про нас</button>
             <a href="#footer-contact" class="nav-link">Контакти</a>
         </nav>
-        </div>
     </header>
 
 
@@ -38,16 +36,16 @@
     <section class="welcome-block">
         <div class="welcome-text">
             <span class="welcome-subtitle">Український бренд біжутерії</span>
-            <h1>MaryM Jewelry</h1>
-            <p>Прикраси ручної роботи, що поєднують мінімалізм і природну витонченість. Для щоденних образів і особливих моментів.</p>
+            <h1>Вітаємо у MaryM Jewelry</h1>
+            <p>MaryM Jewelry — це невеликий український бренд біжутерії, який поєднує естетику мінімалізму та природної витонченості. Основний акцент робиться на жіночність, легкість і деталі, які підкреслюють індивідуальний стиль. Кожен виріб створюється з увагою до дрібниць, щоб гармонійно доповнювати як повсякденні, так і більш особливі образи. MaryM Jewelry — це про просту красу, яка відчувається.</p>
             
             <div class="welcome-button">
-                <a href="#container-productH1" class="GetStartedButton">До каталогу</a>
+                <a href="#container-productH1" class="GetStartedButton">Розпочати</a>
                 <button class="LearnMoreButton" type="button" data-open-about>Дізнатись більше</button>
             </div>
         </div>
         <div class="welcome-image-container">
-            <img src="images/web/1.webp" alt="Прикраса з колекції MaryM Jewelry" fetchpriority="high">
+            <img src="images/logo/M logo.png" alt="" class="welcome-logo-img" fetchpriority="high">
         </div>
     </section>
 
@@ -67,6 +65,7 @@
     <section class="top-item" id="top-item">
         <h2>Рекомендації</h2>
 
+        <div class="slider-frame">
         <div class="slider-container" id="sliderViewport" role="region" aria-label="Фото рекомендованих прикрас" tabindex="0">
             <div class="slider-track" id="sliderTrack">
                 <a href="https://www.instagram.com/p/DQzaid8COTJ/" target="_blank" rel="noopener noreferrer"><img src="images/web/1.webp" alt="Рекомендований виріб 1" loading="lazy" decoding="async"></a>
@@ -86,11 +85,12 @@
             <button class="slider-btn" id="sliderPrev" type="button" aria-controls="sliderViewport" aria-label="Попередня прикраса">←</button>
             <button class="slider-btn" id="sliderNext" type="button" aria-controls="sliderViewport" aria-label="Наступна прикраса">→</button>
         </div>
+        </div>
     </section>
 
     <!-- CATALOG GRID -->
-    <section id="container-productH1" class="container-productH1" tabindex="-1">
-        <h2>Усі наші прикраси</h2>
+    <section class="container-productH1" aria-labelledby="container-productH1">
+        <h2 id="container-productH1" tabindex="-1">Всі наші прикраси</h2>
 
         <div id="container-product" class="container-product">
             <div class="product">
@@ -203,11 +203,12 @@
     </main>
 
     <!-- FOOTER -->
+    <hr>
     <footer>
         <div class="footer-content">
             <h2 id="footer-contact" tabindex="-1">Контакти</h2>
             <div class="footer-contact">
-                <a href="https://www.instagram.com/marym_jewelry.ua/" target="_blank" rel="noopener noreferrer"><img src="images/logo/instagram.png" alt=""> @marym_jewelry.ua</a>
+                <p><img src="images/logo/instagram.png" alt=""> <span>Instagram:</span> <a href="https://www.instagram.com/marym_jewelry.ua/" target="_blank" rel="noopener noreferrer">@marym_jewelry.ua</a></p>
             </div>
             <div class="footer-info">
                 <p>&copy; 2026 MaryM Jewelry. Усі права захищені.</p>
