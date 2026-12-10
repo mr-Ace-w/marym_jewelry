@@ -712,6 +712,12 @@ body:has(dialog[open]) { overflow: hidden; }
         letter-spacing: .06em;
     }
 
+    .product .buy-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
     .buy-btn span { padding: 7px 3px; border: 0; text-align: center; }
 
     footer { padding-block: 36px calc(36px + env(safe-area-inset-bottom)); }
