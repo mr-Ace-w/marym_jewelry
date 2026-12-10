@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=catalog-layout">
     <link rel="icon" href="images/web/logo.webp">
     <title>MaryM Jewelry — Елегантна біжутерія</title>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=catalog-layout" defer></script>
 </head>
 <body id="top">
     
@@ -90,7 +90,18 @@
 
     <!-- CATALOG GRID -->
     <section class="container-productH1" aria-labelledby="container-productH1">
-        <h2 id="container-productH1" tabindex="-1">Всі наші прикраси</h2>
+        <div class="catalog-heading">
+            <h2 id="container-productH1" tabindex="-1">Всі наші прикраси</h2>
+            <div class="catalog-layout" role="group" aria-label="Вигляд каталогу" hidden>
+                <button type="button" data-columns="1" aria-controls="container-product" aria-label="Одне фото в ряд" aria-pressed="false" title="Одне фото в ряд">
+                    <span class="catalog-layout-icon" aria-hidden="true"></span>
+                </button>
+                <button type="button" data-columns="2" aria-controls="container-product" aria-label="Два фото в ряд" aria-pressed="false" title="Два фото в ряд">
+                    <span class="catalog-layout-icon" aria-hidden="true"></span>
+                    <span class="catalog-layout-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
 
         <div id="container-product" class="container-product">
             <a class="product" href="https://www.instagram.com/p/DQzaid8COTJ/" target="_blank" rel="noopener noreferrer" aria-label="Переглянути прикрасу 1 в Instagram">

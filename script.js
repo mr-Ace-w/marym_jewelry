@@ -2,6 +2,27 @@ const menuToggle = document.querySelector('#menuToggle');
 const navigation = document.querySelector('#headerNav');
 const mobileLayout = matchMedia('(max-width: 768px)');
 const about = document.querySelector('#learnMore');
+const catalog = document.querySelector('#container-product');
+const catalogLayout = document.querySelector('.catalog-layout');
+const catalogLayoutButtons = catalogLayout.querySelectorAll('button');
+const singleColumnViewport = matchMedia('(max-width: 600px)');
+
+function updateCatalogLayout() {
+    const columns = catalog.dataset.columns ?? (singleColumnViewport.matches ? '1' : '2');
+    catalogLayoutButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.columns === columns));
+    });
+}
+
+catalogLayoutButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        catalog.dataset.columns = button.dataset.columns;
+        updateCatalogLayout();
+    });
+});
+singleColumnViewport.addEventListener('change', updateCatalogLayout);
+updateCatalogLayout();
+catalogLayout.hidden = false;
 
 function setMenu(open, returnFocus = false) {
     menuToggle.setAttribute('aria-expanded', String(open));
